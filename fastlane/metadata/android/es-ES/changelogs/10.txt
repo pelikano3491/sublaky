@@ -1,0 +1,7 @@
+Actualización de comunidad y estabilidad
+
+- Nuevo selector nativo: sistema, English y Español.
+- Inglés como respaldo y español conservado íntegramente.
+- Eliminado un permiso de estado de red innecesario añadido por una dependencia multimedia.
+- Nuevas pruebas de localización y guías de contribución.
+- Se conservan reproducción local, cassette, espectro y modos visuales.

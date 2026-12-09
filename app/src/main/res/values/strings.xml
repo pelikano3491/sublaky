@@ -9,6 +9,11 @@
     <string name="permission_denied_hint">You can choose a folder or grant music access from Android settings.</string>
     <string name="settings_title">Your way</string>
     <string name="settings_library_heading">YOUR LIBRARY</string>
+    <string name="settings_language_heading">LANGUAGE</string>
+    <string name="language">App language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
     <string name="adaptive_mode">Choose the mode for the screen automatically</string>
     <string name="mp3_only">MP3 only</string>
     <string name="mp3_only_hint">Only .mp3 files will be shown.</string>
@@ -22,7 +27,7 @@
     </plurals>
     <string name="add_folder">Add a folder</string>
     <string name="forget_folders">Forget folders</string>
-    <string name="about_text">Sublaky 1.2 · Night edition\nLocal music, without accounts or ads.\nThe spectrum responds to the audio being played. It does not use the microphone. The reels are decorative.</string>
+    <string name="about_text">Sublaky 1.2.1 · Night edition\nLocal music, without accounts or ads.\nThe spectrum responds to the audio being played. It does not use the microphone. The reels are decorative.</string>
     <string name="done">Done</string>
 
     <string name="music_saves_us_too">MUSIC SAVES US TOO</string>
