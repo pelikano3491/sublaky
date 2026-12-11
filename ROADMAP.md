@@ -1,5 +1,7 @@
 # Sublaky roadmap
 
+Current stable version: [v1.2.0 on F-Droid](https://f-droid.org/packages/org.sublaky.player/).
+
 No dates are promised. Stability, privacy and the cassette experience take priority over feature count.
 
 ## v1.2.1 — Community & Stability Update
