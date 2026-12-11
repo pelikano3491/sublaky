@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -58,7 +59,14 @@ internal fun visualModeLabel(mode: VisualMode): String = stringResource(when (mo
     VisualMode.FULLSCREEN -> R.string.mode_fullscreen
 })
 
-class MainActivity : ComponentActivity() {
+@Composable
+internal fun appLanguageLabel(language: AppLanguage): String = stringResource(when (language) {
+    AppLanguage.SYSTEM -> R.string.language_system
+    AppLanguage.ENGLISH -> R.string.language_english
+    AppLanguage.SPANISH -> R.string.language_spanish
+})
+
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -81,6 +89,7 @@ private fun Sublaky(vm: PlayerViewModel = viewModel()) {
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { denied = !it; vm.scan(it) }
     val folder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let { uri -> vm.addFolder(uri, granted()) } }
     var settings by rememberSaveable { mutableStateOf(false) }
+    var languageMenu by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val window = LocalWindowInfo.current.containerSize
     val wide = with(LocalDensity.current) { window.width.toDp() >= 840.dp }
@@ -113,6 +122,26 @@ private fun Sublaky(vm: PlayerViewModel = viewModel()) {
             Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(state.mode == VisualMode.AUTO, { vm.mode(if (it) VisualMode.AUTO else mode) }); Text(stringResource(R.string.adaptive_mode)) }
             Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(state.onlyMp3, { vm.onlyMp3(it, granted()) }); Text(stringResource(R.string.mp3_only)) }
             Text(stringResource(if (state.onlyMp3) R.string.mp3_only_hint else R.string.supported_formats))
+            HorizontalDivider()
+            Eyebrow(stringResource(R.string.settings_language_heading), Amber)
+            Text(stringResource(R.string.language), style = MaterialTheme.typography.bodySmall)
+            Box {
+                TextButton(onClick = { languageMenu = true }) {
+                    Text(appLanguageLabel(currentAppLanguage()))
+                }
+                DropdownMenu(expanded = languageMenu, onDismissRequest = { languageMenu = false }) {
+                    AppLanguage.entries.forEach { language ->
+                        DropdownMenuItem(
+                            text = { Text(appLanguageLabel(language)) },
+                            onClick = {
+                                languageMenu = false
+                                setAppLanguage(language)
+                            }
+                        )
+                    }
+                }
+            }
+            HorizontalDivider()
             Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(state.excludeVoice, { vm.settings(it, state.includeWav, granted()) }); Text(stringResource(R.string.exclude_voice_notes)) }
             Text(stringResource(R.string.exclude_voice_notes_hint), style = MaterialTheme.typography.bodySmall)
             Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(state.includeWav, { vm.settings(state.excludeVoice, it, granted()) }, enabled = !state.onlyMp3); Text(stringResource(R.string.include_wav)) }

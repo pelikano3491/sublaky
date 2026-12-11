@@ -9,6 +9,11 @@
     <string name="permission_denied_hint">Puedes elegir una carpeta o dar permiso de música desde los ajustes de Android.</string>
     <string name="settings_title">A tu manera</string>
     <string name="settings_library_heading">TU BIBLIOTECA</string>
+    <string name="settings_language_heading">IDIOMA</string>
+    <string name="language">Idioma de la aplicación</string>
+    <string name="language_system">Predeterminado del sistema</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
     <string name="adaptive_mode">Elegir modo según la pantalla</string>
     <string name="mp3_only">Solo MP3</string>
     <string name="mp3_only_hint">Solo se mostrarán archivos .mp3.</string>
@@ -18,11 +23,12 @@
     <string name="include_wav">Incluir WAV</string>
     <plurals name="authorized_folders">
         <item quantity="one">%d carpeta autorizada</item>
+        <item quantity="many">%d carpetas autorizadas</item>
         <item quantity="other">%d carpetas autorizadas</item>
     </plurals>
     <string name="add_folder">Añadir una carpeta</string>
     <string name="forget_folders">Olvidar las carpetas</string>
-    <string name="about_text">Sublaky 1.2 · Edición nocturna\nMúsica local, sin cuentas ni anuncios.\nEl espectro responde al audio reproducido. No usa el micrófono. Las bobinas son decorativas.</string>
+    <string name="about_text">Sublaky 1.2.1 · Edición nocturna\nMúsica local, sin cuentas ni anuncios.\nEl espectro responde al audio reproducido. No usa el micrófono. Las bobinas son decorativas.</string>
     <string name="done">Listo</string>
 
     <string name="music_saves_us_too">LA MÚSICA TAMBIÉN NOS SALVA</string>

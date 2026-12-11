@@ -1,76 +1,66 @@
 # Sublaky
 
-Reproductor local Android con Kotlin, Jetpack Compose y Media3. Versión 1.2.0, Edición nocturna. Android 8.0 o posterior (API 26), objetivo API 36. Interfaz disponible en español e inglés, seleccionada automáticamente según el idioma de Android.
+[![F-Droid](https://img.shields.io/f-droid/v/org.sublaky.player?logo=f-droid&label=F-Droid)](https://f-droid.org/packages/org.sublaky.player/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f0b86c.svg)](LICENSE)
 
-![Sublaky en vertical](fastlane/metadata/android/es-ES/images/phoneScreenshots/1.png)
+Sublaky is a local-first Android music player built with Kotlin, Jetpack Compose and Media3. It turns an offline music library into an animated cassette player without accounts, ads, analytics or cloud services.
 
-Sublaky está publicada en [F-Droid](https://f-droid.org/packages/org.sublaky.player/). Las comprobaciones de compilación y el flujo de actualización se documentan en [F_DROID.md](F_DROID.md).
+Version 1.2.1 targets Android 8.0 and newer (API 26), compiles against API 36, and provides English and Spanish interfaces with an in-app language selector.
 
-## Abrir y compilar
+![Sublaky portrait interface](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png)
 
-Abre esta carpeta como proyecto en Android Studio, selecciona JDK 17 y configura Android SDK 36 con Build Tools 35.0.0. El Gradle Wrapper fija Gradle 8.13. Dependencias con versiones fijas en los archivos de compilación; se descargan desde Google Maven y Maven Central.
+Install the stable release from [F-Droid](https://f-droid.org/packages/org.sublaky.player/). Release and F-Droid maintenance notes are in [F_DROID.md](F_DROID.md).
 
-En este PC también puedes ejecutar `./build-local.ps1`: usa las herramientas portátiles preparadas en `../../work/toolchain` y la caché en `../../work/gradle-cache`. No modifica el PATH del sistema. Para otro PC, usa Android Studio o configura JAVA_HOME y ANDROID_HOME y ejecuta:
+## Highlights
+
+- Local playback through MediaStore and user-selected folders.
+- Animated cassette, reels and a 32-band PCM spectrum visualizer.
+- Walkman, Deck, Desktop and Full-screen layouts for phones and tablets.
+- Search, shuffle, seeking, background playback and system media controls.
+- MP3-only mode plus optional AAC/M4A, FLAC, OGG, Opus and WAV scanning.
+- English fallback, complete Spanish resources and native per-app language handling.
+- No `INTERNET`, connectivity, microphone, advertising or tracking permissions.
+
+The spectrum is computed from the audio Sublaky is already decoding. It never records the microphone or audio from other apps. Cassette reels are artistic animation, not a measuring instrument.
+
+## Build and test
+
+Open the project in Android Studio with JDK 17 and Android SDK 36, or run the Gradle wrapper directly:
 
 ```powershell
-./gradlew.bat assembleDebug testDebugUnitTest lintDebug
+./gradlew.bat testDebugUnitTest lintDebug assembleRelease
 ```
 
-APK de prueba: `app/build/outputs/apk/debug/app-debug.apk`. Se firma automáticamente con una clave de desarrollo y usa el identificador `org.sublaky.player.debug`. Puedes copiarlo al teléfono e instalarlo permitiendo instalaciones desde la aplicación que lo abra. No requiere ADB ni Google Play. No usar esa clave para una distribución estable.
+On macOS or Linux, use `./gradlew` instead. The release task produces an unsigned APK; official distribution builds are signed by their distributor. Never commit signing keys or passwords.
 
-## Lo implementado
+Optional screenshot tests live in `app/src/screenshotTest`. Android Studio can run them with `updateDebugScreenshotTest` for visual review.
 
-- Biblioteca MediaStore con solicitud de permiso de audio acorde con la versión de Android.
-- Selección de carpetas mediante Storage Access Framework y acceso persistente; se pueden olvidar desde Ajustes.
-- Escaneo fuera del hilo de interfaz, cancelable al reescanear. MP3, AAC/M4A, FLAC, OGG y Opus; WAV opcional.
-- Exclusión opcional de archivos sin artista/álbum cuyo nombre o carpeta sugiera notas de voz. Es una heurística, no un detector infalible.
-- Cola a partir de la biblioteca, reproducción/pausa, anterior/siguiente y búsqueda temporal.
-- Reproducción aleatoria activable en todos los modos; conserva la canción actual y guarda la preferencia.
-- Diseño de cassette con carcasa, cinta, bobinas animadas suavemente, pantalla de información y controles de transporte.
-- Carcasa negra texturizada, bordes metálicos, controles iluminados en naranja y selector inferior de cuatro modos. La opción automática sigue disponible en Ajustes.
-- La carátula cubre la etiqueta del cassette. Cuando no existe, aparece un paisaje original dibujado por la app.
-- Visualizador de 32 bandas logarítmicas a partir del PCM decodificado por Media3. Sin permiso de micrófono ni grabación; se suspende el análisis cuando no hay un visualizador activo y visible.
-- Carátula embebida de la canción actual, extraída localmente y decodificada con tamaño limitado fuera del hilo de interfaz; etiqueta propia cuando no existe.
-- Búsqueda por título, artista o álbum, duración por pista y canción activa destacada en la colección.
-- MediaSessionService: reproducción en segundo plano, controles del sistema, foco de audio y pausa al desconectar auriculares.
-- Walkman, Deck, Escritorio, Pantalla completa y elección automática. Composición de dos columnas en pantallas anchas; controles accesibles mediante desplazamiento en pantallas pequeñas. Pantalla completa oculta las barras del sistema.
-- Preferencias persistentes; ilustración vectorial de cassette propia, sin assets descargados.
-- Interfaz completa en inglés y español, incluido texto de accesibilidad y selector de idioma por aplicación en Android compatible.
+## Contributing
 
-Los archivos que Android no indexa pueden requerir seleccionar su carpeta. Android restringe determinadas carpetas, como Android/data; Sublaky no evita esas restricciones. Un mismo archivo expuesto por MediaStore y un proveedor de documentos puede aparecer dos veces porque sus URI son distintas. Solo se deduplican URI idénticas.
+Bug reports, translations and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing code, and [TRANSLATING.md](TRANSLATING.md) before adding a language. Verified community contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-## Arquitectura
+Changes should preserve the cassette identity, local playback, offline operation, accessibility and F-Droid compatibility. The public direction is described in [ROADMAP.md](ROADMAP.md); the future self-hosted server design is documented in [docs/SELF_HOSTED_DESIGN.md](docs/SELF_HOSTED_DESIGN.md).
 
-- `domain`: Track, ScanPolicy y VisualMode, con pruebas JVM para las reglas de selección.
-- `data`: MusicRepository, consulta MediaStore y recorre árboles de documentos.
-- `playback`: PlaybackService, único propietario de ExoPlayer y MediaSession.
-- `PlayerViewModel`: estado observable, preferencias, escaneo y conexión MediaController.
-- `MainActivity`: interfaz Compose y entrada de permisos/selección de carpetas.
+## Architecture
 
-## Alcance de la edición
+- `domain`: track, scan-policy and spectrum logic with JVM tests.
+- `data`: MediaStore and Storage Access Framework scanning.
+- `playback`: ExoPlayer and `MediaSessionService` ownership.
+- `PlayerViewModel`: observable state, preferences, scanning and controller connection.
+- `MainActivity`: Compose UI, permissions and folder selection.
 
-La biblioteca se reconstruye al abrir la app; aún no hay índice Room, observación automática de cambios, edición de cola ni restauración de cola tras morir el proceso. Las bobinas son decorativas: no representan el espectro de audio. Los modos tienen composiciones adaptadas: Walkman compacto, Deck horizontal cuando cabe, Escritorio con colección lateral en ventanas anchas y Pantalla completa con cassette protagonista. La reproducción depende de los códecs admitidos por Media3 y el dispositivo.
+The current release remains entirely local. Remote-library support is a future, optional direction and is not included in 1.2.1.
 
-## Visualizador
+## Privacy
 
-`SpectrumSink` observa una copia del PCM mediante `TeeAudioProcessor`; no modifica los bytes enviados a la salida. La salida se configura para PCM (sin passthrough comprimido) para que el analizador pueda recibir muestras. `SpectrumAnalyzer` aplica una ventana Hann y FFT de 2048 muestras, y agrupa de 60 Hz a 16 kHz (o Nyquist si es menor). Las barras se normalizan en dBFS y se suaviza su caída en pantalla. El análisis ocurre antes de la salida: puede adelantarse ligeramente al sonido debido al buffer del dispositivo; no es un instrumento de medición calibrado.
+Sublaky does not include telemetry, ads, Firebase, Google Play Services or a network client. It requests only the storage and foreground-playback permissions needed for local music. The merged release manifest is checked during development so transitive dependencies do not silently add connectivity permissions.
 
-En estéreo se toma el canal de mayor amplitud instantánea para evitar cancelaciones entre canales en contrafase. No se almacena audio ni se obtiene audio de otras apps. Hay pruebas con silencio, tonos, volumen, frecuencias de muestreo y preservación byte por byte de la salida del procesador.
+## Español
 
-## Revisión visual
+Sublaky es un reproductor local para Android inspirado en los cassettes. Funciona sin cuentas, anuncios, telemetría ni conexión a Internet. La interfaz puede seguir el idioma del sistema o seleccionarse manualmente en inglés o español.
 
-El proyecto incluye vistas de prueba en `app/src/screenshotTest`. `updateDebugScreenshotTest` genera imágenes desde el mismo código Compose para revisar proporciones y texto ampliado, sin emulador. Se utiliza el plugin oficial experimental de Android, solo para desarrollo; no se empaqueta en el APK. Documentación: https://developer.android.com/studio/preview/compose-screenshot-testing
+Para compilar, usa JDK 17, Android SDK 36 y `./gradlew.bat testDebugUnitTest lintDebug assembleRelease`. Las contribuciones y traducciones son bienvenidas; consulta [CONTRIBUTING.md](CONTRIBUTING.md) y [TRANSLATING.md](TRANSLATING.md).
 
-## APK estable y F-Droid
+## License
 
-El código y las ilustraciones originales se entregan bajo MIT. Sin permiso INTERNET, telemetría, publicidad, Firebase ni Google Play Services. Las dependencias son AndroidX y Kotlin; el uso de Google Maven como repositorio de compilación no añade servicios de Google al APK.
-
-`./gradlew.bat assembleRelease` genera una versión release sin firmar. Para distribuir una versión estable, crea y conserva tu propia clave desde **Build > Generate Signed Bundle / APK** en Android Studio. No guardes claves ni contraseñas en Git. Conserva siempre la clave para futuras actualizaciones.
-
-F-Droid compila y firma la aplicación desde las etiquetas publicadas en este repositorio. Cada lanzamiento incrementa `versionCode`, actualiza los changelogs de Fastlane y publica una etiqueta anotada que coincide con `versionName`.
-
-Referencias oficiales:
-- https://developer.android.com/media/media3/session/background-playback
-- https://developer.android.com/training/data-storage/shared/media
-- https://f-droid.org/docs/Inclusion_Policy/
-- https://f-droid.org/docs/FAQ_-_App_Developers/
+Code and original artwork are released under the [MIT License](LICENSE).
