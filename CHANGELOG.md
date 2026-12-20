@@ -1,3 +1,23 @@
+# 1.2.1 — Community & Stability Update
+
+## English
+
+- Added a native per-app selector for System default, English and Español.
+- English remains the fallback language and Spanish remains fully supported.
+- Removed the unused `ACCESS_NETWORK_STATE` permission contributed transitively by Media3; Sublaky still declares no `INTERNET` permission.
+- Added locale-selection regression tests, contributor and translation guides, and a minimal-permission Android CI workflow.
+- Prepared design documentation for optional future self-hosted music support without adding network code or permissions.
+- Preserved local playback, spectrum visualization, cassette animation and all visual modes. VersionCode 10.
+
+## Español
+
+- Añadido un selector nativo por aplicación: sistema, English y Español.
+- El inglés permanece como idioma de respaldo y el español se conserva íntegramente.
+- Eliminado `ACCESS_NETWORK_STATE`, incorporado indirectamente por Media3 y no utilizado; Sublaky continúa sin declarar `INTERNET`.
+- Añadidas pruebas de selección de idioma, guías comunitarias y un flujo CI Android con permisos mínimos.
+- Documentada la futura integración opcional con servidores autohospedados, sin añadir red ni permisos en esta versión.
+- Se conservan reproducción local, espectro, animación del cassette y todos los modos visuales. VersionCode 10.
+
 # 1.2.0 — Sublaky speaks English
 
 - Interfaz completa en inglés y español, seleccionada automáticamente según el idioma de Android.

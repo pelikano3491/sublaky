@@ -1,0 +1,7 @@
+Community & Stability Update
+
+- Added a native in-app selector for System default, English and Español.
+- English remains the fallback while Spanish is fully preserved.
+- Removed an unused network-state permission introduced by a media dependency.
+- Added localization tests and community contribution guides.
+- Local playback, cassette animation, spectrum and visual modes remain intact.
